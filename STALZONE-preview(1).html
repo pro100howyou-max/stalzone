@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17191c">
+  <title>STALZONE — игровой справочник</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap');
+:root{--bg:#17191c;--panel:#202328;--panel2:#252a30;--line:#353a41;--text:#f2f3f4;--muted:#9a9fa6;--orange:#ef792b;--font-head:'Roboto Condensed',Impact,sans-serif;--font:'Inter',Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px}.topbar{height:76px;display:flex;align-items:center;gap:34px;padding:0 34px;border-bottom:1px solid var(--line);background:#191b1f;position:sticky;top:0;z-index:10}.brand,.footer-brand{font-family:var(--font-head);font-size:29px;font-weight:900;letter-spacing:1.8px;color:#fff;text-decoration:none;transform:scaleY(1.06);display:inline-block}.search{height:40px;max-width:520px;flex:1;display:flex;align-items:center;gap:10px;padding:0 13px;background:#24282d;border:1px solid #343940;border-radius:5px;color:#858b92}.search input{width:100%;background:transparent;border:0;outline:0;color:#fff;font:inherit}.search input::placeholder{color:#858b92}.search kbd{font-size:11px;color:#777}.header-actions{margin-left:auto;display:flex;align-items:center;gap:12px}.lang,.account,.menu-toggle{border:1px solid var(--line);background:#22262b;color:#e9eaeb;padding:10px 13px;border-radius:4px;font:600 12px var(--font);cursor:pointer}.lang span{color:var(--orange);margin-left:8px}.account{background:var(--orange);border-color:var(--orange);color:#17191c}.menu-toggle{display:none;font-size:18px}.layout{display:grid;grid-template-columns:230px minmax(0,1fr);max-width:1600px;margin:auto}.sidebar{padding:30px 18px;border-right:1px solid var(--line);min-height:calc(100vh - 76px);background:#191b1f}.side-label,.eyebrow,.section-index{font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--orange)}.side-label{padding:0 12px 18px}.nav-link{display:flex;align-items:center;gap:13px;text-decoration:none;color:#aeb3b9;padding:13px 12px;margin:3px 0;border-radius:4px;font-size:13px}.nav-link span{width:18px;font-size:19px;text-align:center;color:#858b92}.nav-link.active{background:#2b2e32;color:#fff;border-left:2px solid var(--orange)}.nav-link.active span{color:var(--orange)}.side-note{margin:38px 12px 0;padding-top:18px;border-top:1px solid var(--line);font-size:11px;color:#8f969e;display:flex;align-items:center;gap:9px}.status-dot,.eyebrow span:first-child{width:7px;height:7px;background:var(--orange);border-radius:50%;display:inline-block}.layout main{min-width:0;padding:28px 34px 0}.hero{min-height:360px;position:relative;overflow:hidden;background:linear-gradient(100deg,rgba(20,22,25,.98),rgba(20,22,25,.84) 55%,rgba(20,22,25,.45)),repeating-linear-gradient(135deg,#30343a 0,#30343a 1px,#202328 1px,#202328 7px);border:1px solid #3a3f46;padding:48px 50px 52px;display:flex;align-items:center}.hero-content{position:relative;z-index:2;max-width:570px}.eyebrow{display:flex;align-items:center;gap:9px}.hero h1{font:800 clamp(42px,5vw,65px)/.98 var(--font-head);letter-spacing:-1px;margin:24px 0 15px;text-transform:uppercase}.hero h1 em{font-style:normal;color:var(--orange)}.hero p,.panel p{max-width:430px;color:#aeb3b9;line-height:1.7;font-size:13px}.primary-button{display:inline-flex;gap:30px;align-items:center;margin-top:19px;background:var(--orange);color:#17191c;text-decoration:none;font-weight:800;padding:14px 17px;border-radius:3px;font-size:12px;text-transform:uppercase;letter-spacing:.4px}.primary-button span{font-size:17px}.hero-mark{position:absolute;right:10%;top:50%;transform:translateY(-50%);width:260px;height:260px;opacity:.55}.ring{position:absolute;border:1px solid #6c737b;border-radius:50%;inset:10px}.ring-two{inset:43px;border-style:dashed;border-color:var(--orange);opacity:.8}.crosshair{position:absolute;inset:0;display:grid;place-items:center;color:var(--orange);font-size:44px;font-weight:200}.coordinates{position:absolute;right:-20px;bottom:12px;color:#a1a7ae;font:10px/1.7 monospace;letter-spacing:1px}.hero-bottom{position:absolute;bottom:14px;left:50px;right:50px;display:flex;justify-content:space-between;color:#727981;font:9px monospace;letter-spacing:1px}.section{padding:42px 0 0}.section-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px}.muted{color:#9299a1}.section h2,.panel h2{font:700 28px/1.05 var(--font-head);margin:9px 0 0;text-transform:uppercase}.section-index{color:#737a82}.feature-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.feature-card{min-height:145px;padding:19px;background:var(--panel);border:1px solid var(--line);text-decoration:none;color:var(--text);display:flex;flex-direction:column;position:relative;transition:.2s}.feature-card:hover{border-color:var(--orange);transform:translateY(-2px)}.card-icon{font-size:23px;color:var(--orange);margin-bottom:14px}.feature-card h3{font:700 17px var(--font-head);margin:0 0 6px;text-transform:uppercase}.feature-card p{margin:0;color:var(--muted);font-size:11px}.arrow{position:absolute;right:17px;top:17px;color:#777}.lower-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.panel{min-height:205px;padding:24px;background:var(--panel);border:1px solid var(--line);position:relative}.panel h2{font-size:25px}.panel p{font-size:12px;max-width:360px}.text-link{display:inline-block;color:var(--orange);font-size:11px;font-weight:700;text-decoration:none;margin-top:5px;text-transform:uppercase}.text-link span{margin-left:12px}.community-panel{background:linear-gradient(120deg,#24282d,#1e2125)}.coming-soon{position:absolute;right:20px;top:20px;color:var(--orange);font:700 9px var(--font);letter-spacing:1px;border:1px solid #754323;padding:6px 8px}footer{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:27px 0;color:#777e86;font-size:10px}footer .footer-brand{font-size:18px;color:#dfe1e3}
+@media(max-width:900px){.layout{grid-template-columns:190px minmax(0,1fr)}.layout main{padding:22px}.topbar{padding:0 22px}.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:38px 32px}.hero-mark{right:1%;opacity:.3}}
+@media(max-width:650px){.topbar{height:62px;padding:0 15px;gap:14px}.brand{font-size:24px;letter-spacing:1px}.search{height:36px;max-width:none}.search kbd{display:none}.header-actions{gap:7px}.lang{padding:9px 10px}.account{display:none}.menu-toggle{display:block;padding:6px 10px}.layout{display:block}.sidebar{display:none;position:absolute;top:62px;left:0;right:0;z-index:9;min-height:0;padding:12px 15px 18px;border:1px solid var(--line);box-shadow:0 12px 25px #0008}.sidebar.open{display:block}.side-label{padding:5px 12px 10px}.side-note{margin-top:15px}.layout main{padding:15px 14px 0}.hero{min-height:340px;padding:34px 23px 55px}.hero h1{font-size:48px}.hero p{max-width:300px}.hero-mark{right:-80px;top:55%;opacity:.2}.hero-bottom{left:22px;right:22px;font-size:8px}.section{padding-top:32px}.section h2{font-size:25px}.feature-grid{gap:9px}.feature-card{min-height:132px;padding:15px 13px}.feature-card h3{font-size:16px}.feature-card p{font-size:10px}.lower-grid{grid-template-columns:1fr}.panel{min-height:190px;padding:21px}footer{align-items:flex-start;flex-direction:column;gap:8px;padding:22px 0}}
+@media(max-width:380px){.brand{font-size:21px}.topbar{gap:9px}.search{padding:0 8px}.lang{font-size:10px}.hero h1{font-size:42px}}
+
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="STALZONE — главная">STALZONE</a>
+    <form class="search" role="search" id="searchForm">
+      <span aria-hidden="true">⌕</span>
+      <input id="searchInput" type="search" placeholder="Поиск по Зоне..." aria-label="Поиск">
+      <kbd>⌕</kbd>
+    </form>
+    <div class="header-actions">
+      <button class="lang" id="langButton" type="button" aria-label="Сменить язык">RU <span>⌄</span></button>
+      <button class="account" type="button" data-i18n="account">Аккаунт</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-label" data-i18n="navigation">НАВИГАЦИЯ</div>
+      <a class="nav-link active" href="#home"><span>⌂</span><b data-i18n="home">Главная</b></a>
+      <a class="nav-link" href="#map"><span>⌖</span><b data-i18n="map">Карта</b></a>
+      <a class="nav-link" href="#database"><span>▤</span><b data-i18n="database">База предметов</b></a>
+      <a class="nav-link" href="#calculators"><span>⌗</span><b data-i18n="calculators">Калькуляторы</b></a>
+      <a class="nav-link" href="#community"><span>♧</span><b data-i18n="community">Сообщество</b></a>
+      <div class="side-note">
+        <span class="status-dot"></span>
+        <span data-i18n="projectStatus">Проект развивается</span>
+      </div>
+    </aside>
+
+    <main id="home">
+      <section class="hero">
+        <div class="hero-content">
+          <div class="eyebrow"><span></span><span data-i18n="eyebrow">НЕОФИЦИАЛЬНЫЙ СПРАВОЧНИК STALZONE</span></div>
+          <h1 data-i18n="heroTitle">Зона становится<br><em>понятнее.</em></h1>
+          <p data-i18n="heroText">Игровая база, полезные расчёты и сообщество — всё в одном месте.</p>
+          <a class="primary-button" href="#database" data-i18n="openGuide">Открыть справочник <span>↗</span></a>
+        </div>
+        <div class="hero-mark" aria-hidden="true"><div class="ring ring-one"></div><div class="ring ring-two"></div><div class="crosshair">+</div><div class="coordinates">48° 02' N<br>37° 48' E</div></div>
+        <div class="hero-bottom"><span>STALZONE / FIELD GUIDE</span><span>BUILD 001 — CONCEPT</span></div>
+      </section>
+
+      <section class="section" id="database">
+        <div class="section-heading"><div><div class="eyebrow muted" data-i18n="quickAccess">БЫСТРЫЙ ДОСТУП</div><h2 data-i18n="sectionsTitle">Исследуй возможности</h2></div><span class="section-index">01 / 04</span></div>
+        <div class="feature-grid">
+          <a class="feature-card" href="#map"><div class="card-icon">⌖</div><div><h3 data-i18n="map">Карта</h3><p data-i18n="mapDesc">Локации, объекты и метки</p></div><span class="arrow">↗</span></a>
+          <a class="feature-card" href="#database"><div class="card-icon">▤</div><div><h3 data-i18n="database">База предметов</h3><p data-i18n="itemsDesc">Артефакты, броня и ресурсы</p></div><span class="arrow">↗</span></a>
+          <a class="feature-card" href="#calculators"><div class="card-icon">⌗</div><div><h3 data-i18n="calculators">Калькуляторы</h3><p data-i18n="calcDesc">Сборки, сравнения и расчёты</p></div><span class="arrow">↗</span></a>
+          <a class="feature-card" href="#community"><div class="card-icon">♧</div><div><h3 data-i18n="community">Сообщество</h3><p data-i18n="communityDesc">Публикации и сборки игроков</p></div><span class="arrow">↗</span></a>
+        </div>
+      </section>
+
+      <section class="section lower-grid" id="calculators">
+        <div class="panel">
+          <div class="eyebrow muted" data-i18n="tools">ИНСТРУМЕНТЫ</div><h2 data-i18n="toolsTitle">Точные данные.<br>Полезные решения.</h2>
+          <p data-i18n="toolsText">Планируем набор калькуляторов, которые помогут сравнивать предметы и собирать подходящие комплекты.</p>
+          <a class="text-link" href="#community" data-i18n="learnMore">Узнать больше <span>→</span></a>
+        </div>
+        <div class="panel community-panel" id="community">
+          <div class="eyebrow muted" data-i18n="communityLabel">СООБЩЕСТВО</div><h2 data-i18n="communityTitle">Твой опыт<br>тоже важен.</h2>
+          <p data-i18n="communityText">В будущем здесь можно будет публиковать сборки, обсуждать находки и делиться опытом.</p>
+          <span class="coming-soon" data-i18n="comingSoon">СКОРО</span>
+        </div>
+      </section>
+      <footer><span class="footer-brand">STALZONE</span><span data-i18n="footer">Неофициальный фанатский проект. Не связан с разработчиками игры.</span><span>© STALZONE</span></footer>
+    </main>
+  </div>
+  <script>
+const translations = {
+  ru: {
+    account:"Аккаунт", navigation:"НАВИГАЦИЯ", home:"Главная", map:"Карта",
+    database:"База предметов", calculators:"Калькуляторы", community:"Сообщество",
+    projectStatus:"Проект развивается", eyebrow:"НЕОФИЦИАЛЬНЫЙ СПРАВОЧНИК STALZONE",
+    heroTitle:'Зона становится<br><em>понятнее.</em>',
+    heroText:"Игровая база, полезные расчёты и сообщество — всё в одном месте.",
+    openGuide:"Открыть справочник", quickAccess:"БЫСТРЫЙ ДОСТУП",
+    sectionsTitle:"Исследуй возможности", mapDesc:"Локации, объекты и метки",
+    itemsDesc:"Артефакты, броня и ресурсы", calcDesc:"Сборки, сравнения и расчёты",
+    communityDesc:"Публикации и сборки игроков", tools:"ИНСТРУМЕНТЫ",
+    toolsTitle:"Точные данные.<br>Полезные решения.",
+    toolsText:"Планируем набор калькуляторов, которые помогут сравнивать предметы и собирать подходящие комплекты.",
+    learnMore:"Узнать больше", communityLabel:"СООБЩЕСТВО",
+    communityTitle:"Твой опыт<br>тоже важен.",
+    communityText:"В будущем здесь можно будет публиковать сборки, обсуждать находки и делиться опытом.",
+    comingSoon:"СКОРО", footer:"Неофициальный фанатский проект. Не связан с разработчиками игры.",
+    search:"Поиск по Зоне..."
+  },
+  ua: {
+    account:"Акаунт", navigation:"НАВІГАЦІЯ", home:"Головна", map:"Мапа",
+    database:"База предметів", calculators:"Калькулятори", community:"Спільнота",
+    projectStatus:"Проєкт розвивається", eyebrow:"НЕОФІЦІЙНИЙ ДОВІДНИК STALZONE",
+    heroTitle:'Зона стає<br><em>зрозумілішою.</em>',
+    heroText:"Ігрова база, корисні розрахунки та спільнота — усе в одному місці.",
+    openGuide:"Відкрити довідник", quickAccess:"ШВИДКИЙ ДОСТУП",
+    sectionsTitle:"Досліджуй можливості", mapDesc:"Локації, об’єкти та позначки",
+    itemsDesc:"Артефакти, броня та ресурси", calcDesc:"Збірки, порівняння й розрахунки",
+    communityDesc:"Публікації та збірки гравців", tools:"ІНСТРУМЕНТИ",
+    toolsTitle:"Точні дані.<br>Корисні рішення.",
+    toolsText:"Плануємо набір калькуляторів, які допоможуть порівнювати предмети та збирати відповідні комплекти.",
+    learnMore:"Дізнатися більше", communityLabel:"СПІЛЬНОТА",
+    communityTitle:"Твій досвід<br>теж важливий.",
+    communityText:"У майбутньому тут можна буде публікувати збірки, обговорювати знахідки та ділитися досвідом.",
+    comingSoon:"СКОРО", footer:"Неофіційний фанатський проєкт. Не пов’язаний із розробниками гри.",
+    search:"Пошук Зоною..."
+  }
+};
+let language = "ru";
+const langButton = document.getElementById("langButton");
+langButton.addEventListener("click", () => {
+  language = language === "ru" ? "ua" : "ru";
+  document.documentElement.lang = language;
+  langButton.innerHTML = language.toUpperCase() + " <span>⌄</span>";
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.dataset.i18n;
+    if (translations[language][key]) el.innerHTML = translations[language][key];
+  });
+  document.getElementById("searchInput").placeholder = translations[language].search;
+});
+const menuToggle = document.getElementById("menuToggle");
+const sidebar = document.getElementById("sidebar");
+menuToggle.addEventListener("click", () => {
+  const open = sidebar.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", String(open));
+});
+sidebar.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+  sidebar.classList.remove("open");
+  menuToggle.setAttribute("aria-expanded", "false");
+}));
+document.getElementById("searchForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const query = document.getElementById("searchInput").value.trim();
+  if (query) alert(language === "ru" ? `Поиск «${query}» появится в следующей версии.` : `Пошук «${query}» з’явиться в наступній версії.`);
+});
+
+</script>
+</body>
+</html>
