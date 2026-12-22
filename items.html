@@ -26,7 +26,62 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
 @media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.navlinks{gap:12px}}
 @media(max-width:650px){.wrap{padding:0 15px}.nav{min-height:60px}.navlinks{display:none}.toolbar{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.art{height:125px}.cardbody{padding:11px}.dialoghead{padding:15px}.dialogicon{width:76px;height:76px;flex-basis:76px}.dialogtitle{font-size:19px}.details{padding:14px 16px}.source{padding:0 16px 16px}}
 @media(max-width:360px){.grid{grid-template-columns:1fr 1fr}.name{font-size:13px}}
-</style>
+/* STALZONE — визуальное улучшение карточек */
+.card{
+ position:relative;
+ border-color:#343e43;
+ background:linear-gradient(145deg,#252d31,#171b1e);
+}
+.card:before{
+ content:"";
+ position:absolute;
+ top:0;left:0;
+ width:100%;height:2px;
+ background:linear-gradient(90deg,transparent,#ff8a24,transparent);
+ opacity:.55;
+}
+.card:hover{
+ border-color:#ff8a24;
+ box-shadow:0 8px 30px #ff8a2418;
+}
+.art{
+ background:radial-gradient(circle at center,#465158 0%,#252d31 48%,#171b1e 100%);
+}
+.art img{
+ transition:transform .25s ease;
+}
+.card:hover .art img{
+ transform:scale(1.09);
+}
+
+/* Улучшенное окно предмета */
+.dialog{
+ border-color:#70451f;
+ background:linear-gradient(145deg,#20272b,#15191c);
+}
+.dialoghead{
+ background:linear-gradient(110deg,#30271f,#1c2225 65%);
+}
+.dialogicon{
+ background:radial-gradient(circle,#48545a,#20272b);
+ border:1px solid #4b555a;
+}
+.dialogtitle{
+ letter-spacing:.2px;
+}
+.detailgroup{
+ padding:12px;
+ background:#20272b;
+ border:1px solid #303a3f;
+ border-radius:9px;
+}
+.detailgroup h3{
+ padding-bottom:7px;
+ border-bottom:1px solid #45413b;
+}
+.detailrow:last-child{
+ border-bottom:0;
+}</style>
 </head>
 <body>
 <header><div class="wrap nav">
