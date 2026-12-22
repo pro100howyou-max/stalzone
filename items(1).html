@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111315">
+<title>Артефакты — STALZONE</title>
+<style>
+:root{--bg:#101214;--panel:#181c1f;--panel2:#202529;--line:#30383d;--text:#f0f2f3;--muted:#9aa4aa;--orange:#ff8a24}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#293137 0,transparent 48%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin:auto;padding:0 22px}
+header{border-bottom:1px solid var(--line);background:#111416ef;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:18px}.logo{font-weight:950;letter-spacing:2px;font-size:23px}.logo span{color:var(--orange)}.navlinks{display:flex;gap:22px;color:#b8c0c4;font-size:14px}.navlinks a:hover,.navlinks a.active{color:var(--orange)}.right{display:flex;gap:10px;align-items:center}.lang,.back{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:8px;padding:8px 11px;cursor:pointer}
+main{padding:38px 0 70px}.crumb{color:var(--muted);font-size:13px;margin-bottom:18px}.crumb a:hover{color:var(--orange)}.eyebrow{color:var(--orange);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:8px 0 12px;letter-spacing:-1px}.intro{color:var(--muted);max-width:720px;margin:0 0 24px}
+.notice{border:1px solid #70451f;background:#2a2018;color:#e9c6a5;padding:11px 14px;border-radius:9px;font-size:13px;margin:0 0 24px}
+.toolbar{display:grid;grid-template-columns:1fr 190px;gap:12px;margin-bottom:18px}.searchbox{position:relative}.searchbox span{position:absolute;left:14px;top:11px;color:var(--muted)}input,select{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:12px 14px;border-radius:9px;font:inherit;outline:none}input{padding-left:40px}input:focus,select:focus{border-color:var(--orange)}
+.categories{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px}.cat{border:1px solid var(--line);background:var(--panel);color:#b9c2c7;border-radius:7px;padding:8px 12px;cursor:pointer;font:inherit;font-size:13px}.cat.active,.cat:hover{border-color:var(--orange);color:#fff;background:#382719}
+.meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{background:linear-gradient(145deg,#202629,#171b1e);border:1px solid var(--line);border-radius:11px;overflow:hidden;cursor:pointer;transition:.18s}.card:hover{transform:translateY(-3px);border-color:#9a5b2b;box-shadow:0 10px 28px #0005}
+.art{height:142px;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#394247,#1a1f22 68%);border-bottom:1px solid var(--line);padding:16px}.art img{width:100%;height:100%;object-fit:contain;image-rendering:auto}.art .fallback{color:#667178;font-size:12px}
+.cardbody{padding:13px 14px 15px}.name{font-weight:750;margin:0 0 5px}.sub{font-size:12px;color:var(--muted)}.tag{display:inline-block;margin-top:10px;padding:4px 7px;border-radius:5px;background:#292f33;color:#c2cbd0;font-size:11px}
+.empty,.loading{padding:34px 16px;text-align:center;border:1px dashed var(--line);border-radius:10px;color:var(--muted);grid-column:1/-1}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:12px}
+.modal{position:fixed;inset:0;background:#000b;z-index:20;display:none;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.dialog{width:min(700px,100%);max-height:88vh;overflow:auto;background:#171c1f;border:1px solid #3b454b;border-radius:14px;box-shadow:0 20px 70px #0009}.dialoghead{display:flex;gap:16px;align-items:center;padding:20px;border-bottom:1px solid var(--line)}.dialogicon{width:92px;height:92px;flex:0 0 92px;background:#252d31;border-radius:10px;padding:10px;object-fit:contain}.dialogtitle{font-size:23px;font-weight:800}.dialogcat{font-size:13px;color:var(--orange);margin-top:4px}.close{margin-left:auto;align-self:flex-start;border:1px solid var(--line);background:#22292d;color:#fff;border-radius:7px;padding:6px 10px;cursor:pointer}.details{padding:18px 20px 22px}.detailgroup{margin-bottom:17px}.detailgroup h3{font-size:12px;color:var(--orange);text-transform:uppercase;letter-spacing:1px;margin:0 0 8px}.detailrow{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid #293136;font-size:14px}.detailrow span:first-child{color:#aab4b9}.detailrow span:last-child{text-align:right;white-space:pre-wrap}.source{padding:0 20px 20px;color:var(--muted);font-size:12px}.source a{color:var(--orange);text-decoration:underline}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.navlinks{gap:12px}}
+@media(max-width:650px){.wrap{padding:0 15px}.nav{min-height:60px}.navlinks{display:none}.toolbar{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.art{height:125px}.cardbody{padding:11px}.dialoghead{padding:15px}.dialogicon{width:76px;height:76px;flex-basis:76px}.dialogtitle{font-size:19px}.details{padding:14px 16px}.source{padding:0 16px 16px}}
+@media(max-width:360px){.grid{grid-template-columns:1fr 1fr}.name{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="index.html">STAL<span>ZONE</span></a>
+<nav class="navlinks"><a href="index.html" data-ru="Главная" data-ua="Головна">Главная</a><a class="active" href="items.html" data-ru="База предметов" data-ua="База предметів">База предметов</a><a href="map.html" data-ru="Карта" data-ua="Мапа">Карта</a></nav>
+<div class="right"><button class="lang" id="langBtn" type="button">UA</button></div>
+</div></header>
+<main class="wrap">
+<div class="crumb"><a href="index.html" data-ru="Главная" data-ua="Головна">Главная</a> / <span data-ru="База предметов" data-ua="База предметів">База предметов</span></div>
+<div class="eyebrow" data-ru="СПРАВОЧНИК STALZONE" data-ua="ДОВІДНИК STALZONE">СПРАВОЧНИК STALZONE</div>
+<h1 data-ru="Артефакты" data-ua="Артефакти">Артефакты</h1>
+<p class="intro" data-ru="Каталог артефактов STALCRAFT: X с официальными названиями, изображениями и характеристиками из открытой базы данных EXBO." data-ua="Каталог артефактів STALCRAFT: X з офіційними назвами, зображеннями та характеристиками з відкритої бази даних EXBO.">Каталог артефактов STALCRAFT: X с официальными названиями, изображениями и характеристиками из открытой базы данных EXBO.</p>
+<div class="notice" data-ru="Данные и изображения загружаются из открытой базы EXBO-Studio. Характеристики могут меняться с обновлениями игры; сверяйте версию и дату обновления первоисточника." data-ua="Дані та зображення завантажуються з відкритої бази EXBO-Studio. Характеристики можуть змінюватися з оновленнями гри; звіряйте версію та дату оновлення першоджерела.">Данные и изображения загружаются из открытой базы EXBO-Studio. Характеристики могут меняться с обновлениями игры; сверяйте версию и дату обновления первоисточника.</div>
+<div class="toolbar">
+<label class="searchbox"><span>⌕</span><input id="search" type="search" placeholder="Поиск артефакта..." aria-label="Поиск"></label>
+<select id="sort" aria-label="Сортировка"><option value="az">По названию: А—Я</option><option value="za">По названию: Я—А</option></select>
+</div>
+<div class="categories" id="categories">
+<button class="cat active" data-cat="all" data-ru="Все" data-ua="Усі">Все</button>
+<button class="cat" data-cat="electrophysical" data-ru="Электрофизические" data-ua="Електрофізичні">Электрофизические</button>
+<button class="cat" data-cat="thermal" data-ru="Термические" data-ua="Термічні">Термические</button>
+<button class="cat" data-cat="gravity" data-ru="Гравитационные" data-ua="Гравітаційні">Гравитационные</button>
+<button class="cat" data-cat="biochemical" data-ru="Биохимические" data-ua="Біохімічні">Биохимические</button>
+<button class="cat" data-cat="other_arts" data-ru="Прочие" data-ua="Інші">Прочие</button>
+</div>
+<div class="meta"><span id="count">Загрузка базы…</span><span data-ru="Нажмите на карточку для подробностей" data-ua="Натисніть картку для подробиць">Нажмите на карточку для подробностей</span></div>
+<div class="grid" id="grid"><div class="loading" data-ru="Подключаем базу артефактов…" data-ua="Підключаємо базу артефактів…">Подключаем базу артефактов…</div></div>
+</main>
+<footer><div class="wrap">
+<div>STALZONE — независимый фанатский справочник. Не связан с EXBO-Studio.</div>
+<div style="margin-top:6px">Источник данных: <a href="https://github.com/EXBO-Studio/stalzone-database" target="_blank" rel="noopener">EXBO-Studio / stalzone-database</a> · Открытая лицензия Apache 2.0.</div>
+</div></footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="dialog">
+<div class="dialoghead"><img class="dialogicon" id="modalIcon" alt=""><div><div class="dialogtitle" id="modalTitle"></div><div class="dialogcat" id="modalCat"></div></div><button class="close" id="close" type="button" aria-label="Закрыть">✕</button></div>
+<div class="details" id="details"><div class="loading">Загрузка характеристик…</div></div>
+<div class="source" id="modalSource"></div>
+</div></div>
+<script>
+const RAW='https://raw.githubusercontent.com/EXBO-Studio/stalzone-database/main';
+const state={items:[],category:'all',lang:'ru'};
+const labels={electrophysical:{ru:'Электрофизические',ua:'Електрофізичні'},thermal:{ru:'Термические',ua:'Термічні'},gravity:{ru:'Гравитационные',ua:'Гравітаційні'},biochemical:{ru:'Биохимические',ua:'Біохімічні'},other_arts:{ru:'Прочие',ua:'Інші'}};
+const $=id=>document.getElementById(id);
+function tr(ru,ua){return state.lang==='ua'?(ua||ru):ru}
+function categoryName(cat){return labels[cat]?.[state.lang]||cat}
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function itemName(item){return item.name?.lines?.ru||item.name?.lines?.en||'Без названия'}
+function render(){
+ const q=$('search').value.trim().toLocaleLowerCase();
+ let list=state.items.filter(x=>(state.category==='all'||x.data.split('/')[3]===state.category)&&itemName(x).toLocaleLowerCase().includes(q));
+ list.sort((a,b)=>itemName(a).localeCompare(itemName(b),'ru')*($('sort').value==='za'?-1:1));
+ $('count').textContent=tr(`Найдено: ${list.length} из ${state.items.length}`,`Знайдено: ${list.length} з ${state.items.length}`);
+ $('grid').innerHTML=list.length?list.map(x=>`<article class="card" data-id="${safe(x.data)}" tabindex="0" role="button" aria-label="${safe(itemName(x))}"><div class="art"><img loading="lazy" src="${RAW}${x.icon}" alt="${safe(itemName(x))}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="fallback" style="display:none">Изображение недоступно</span></div><div class="cardbody"><div class="name">${safe(itemName(x))}</div><div class="sub">${safe(categoryName(x.data.split('/')[3]))}</div><span class="tag">STALCRAFT: X</span></div></article>`).join(''):`<div class="empty">${tr('Ничего не найдено. Попробуйте изменить запрос или категорию.','Нічого не знайдено. Спробуйте змінити запит або категорію.')}</div>`;
+}
+function getText(obj){if(!obj)return '';if(obj.type==='translation')return obj.lines?.ru||obj.lines?.en||'';if(obj.type==='text')return obj.text||'';return ''}
+function elementPair(el){
+ const val=el.formatted?.value?.ru??el.value??el.text??(el.min!==undefined?`${el.min} — ${el.max}`:'');
+ const name=getText(el.name)||getText(el.key)||'';
+ const value=typeof val==='object'?getText(val):String(val);
+ return name?{name,value}:null;
+}
+function renderInfo(data){
+ const groups=(data.infoBlocks||[]).map(block=>{
+   const rows=(block.elements||[]).map(elementPair).filter(Boolean);
+   const title=getText(block.title);
+   if(!rows.length)return '';
+   return `<section class="detailgroup">${title?`<h3>${safe(title)}</h3>`:''}${rows.map(r=>`<div class="detailrow"><span>${safe(r.name)}</span><span>${safe(r.value)}</span></div>`).join('')}</section>`;
+ }).join('');
+ $('details').innerHTML=groups||`<div class="empty">${tr('В открытых данных нет подробных характеристик для этого предмета.','У відкритих даних немає докладних характеристик для цього предмета.')}</div>`;
+}
+async function openItem(path){
+ const item=state.items.find(x=>x.data===path);if(!item)return;
+ $('modal').classList.add('open');$('modalTitle').textContent=itemName(item);$('modalCat').textContent=categoryName(path.split('/')[3]);$('modalIcon').src=RAW+item.icon;$('modalIcon').alt=itemName(item);
+ $('details').innerHTML=`<div class="loading">${tr('Загрузка характеристик…','Завантаження характеристик…')}</div>`;
+ const detailPath='/ru'+path;
+ $('modalSource').innerHTML=`${tr('Источник:','Джерело:')} <a href="https://github.com/EXBO-Studio/stalzone-database/blob/main${detailPath}" target="_blank" rel="noopener">официальная запись предмета</a>`;
+ try{const response=await fetch(RAW+detailPath);if(!response.ok)throw new Error('HTTP '+response.status);const data=await response.json();renderInfo(data)}
+ catch(e){$('details').innerHTML=`<div class="empty">${tr('Не удалось загрузить характеристики. Проверьте подключение к интернету.','Не вдалося завантажити характеристики. Перевірте підключення до інтернету.')}</div>`}
+}
+$('grid').addEventListener('click',e=>{const card=e.target.closest('.card');if(card)openItem(card.dataset.id)});
+$('grid').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('card')){e.preventDefault();openItem(e.target.dataset.id)}});
+$('categories').addEventListener('click',e=>{const b=e.target.closest('button[data-cat]');if(!b)return;state.category=b.dataset.cat;document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('active',x===b));render()});
+$('search').addEventListener('input',render);$('sort').addEventListener('change',render);
+$('close').addEventListener('click',()=>$('modal').classList.remove('open'));
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('modal').classList.remove('open')});
+$('langBtn').addEventListener('click',()=>{state.lang=state.lang==='ru'?'ua':'ru';document.documentElement.lang=state.lang==='ru'?'ru':'uk';$('langBtn').textContent=state.lang==='ru'?'UA':'RU';document.querySelectorAll('[data-ru]').forEach(el=>el.textContent=el.dataset[state.lang]);$('search').placeholder=tr('Поиск артефакта...','Пошук артефакта...');$('sort').options[0].textContent=tr('По названию: А—Я','За назвою: А—Я');$('sort').options[1].textContent=tr('По названию: Я—А','За назвою: Я—А');render();});
+async function init(){
+ try{const response=await fetch(RAW+'/ru/listing.json');if(!response.ok)throw new Error('HTTP '+response.status);const data=await response.json();state.items=data.filter(x=>(x.data||'').includes('/items/artefact/'));render()}
+ catch(e){$('count').textContent='';$('grid').innerHTML=`<div class="empty">${tr('Не удалось подключить открытую базу EXBO. Обновите страницу или проверьте интернет.','Не вдалося підключити відкриту базу EXBO. Оновіть сторінку або перевірте інтернет.')}</div>`}
+}
+init();
+</script>
+</body>
+</html>
